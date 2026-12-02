@@ -275,16 +275,21 @@ function renderSummary() {
 
 function initializeStudyGenerator() {
   const subjectSelect = document.getElementById("study-subject");
+  if (!subjectSelect) return;
   subjectSelect.innerHTML = subjects.map(subject =>
     `<option value="${escapeHtml(subject.name)}">${escapeHtml(subject.name)}</option>`
   ).join("");
+  subjectSelect.onchange = updateStudyTopics;
   updateStudyTopics();
 }
 
 function updateStudyTopics() {
-  const subject = document.getElementById("study-subject").value;
+  const subjectSelect = document.getElementById("study-subject");
   const topicSelect = document.getElementById("study-topic");
-  topicSelect.innerHTML = (studyTopics[subject] || subjects.find(item => item.name === subject)?.curriculum || [])
+  if (!subjectSelect || !topicSelect) return;
+  const subject = subjectSelect.value;
+  const topics = studyTopics[subject] || subjects.find(item => item.name === subject)?.curriculum || [];
+  topicSelect.innerHTML = topics
     .map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}</option>`).join("");
 }
 
@@ -337,7 +342,6 @@ function previewStudySession(session) {
   preview.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-document.getElementById("study-subject").addEventListener("change", updateStudyTopics);
 document.getElementById("generate-study").addEventListener("click", () => {
   const subject = document.getElementById("study-subject").value;
   const topic = document.getElementById("study-topic").value;
@@ -383,6 +387,7 @@ function renderSubjects() {
 function switchView(viewName) {
   document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === viewName));
   document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.view === viewName));
+  history.replaceState(null, "", `#${viewName}`);
 }
 
 document.querySelectorAll(".tab").forEach(tab => {
@@ -652,6 +657,16 @@ document.getElementById("fill-official-template").addEventListener("click", () =
   form.scrollIntoView({ behavior: "smooth" });
 });
 
+const partialSubjectSelect = document.querySelector('#partial-form select[name="subject"]');
+if (partialSubjectSelect) {
+  partialSubjectSelect.addEventListener("change", () => {
+    const subject = subjects.find(item => item.name === partialSubjectSelect.value);
+    if (subject) {
+      document.querySelector('#partial-form [name="topics"]').value = subject.curriculum.join("; ");
+    }
+  });
+}
+
 document.getElementById("new-partial").addEventListener("click", () => {
   document.getElementById("partial-form").hidden = false;
   document.getElementById("partial-form").scrollIntoView({ behavior: "smooth" });
@@ -691,3 +706,6 @@ renderSubjects();
 renderQuestion();
 renderPartials();
 updateCountdown();
+
+const initialView = location.hash.replace("#", "");
+if (document.getElementById(initialView)) switchView(initialView);

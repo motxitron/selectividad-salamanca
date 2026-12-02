@@ -16,11 +16,13 @@ body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
-  background: var(--paper);
+  background:
+    radial-gradient(circle at top right, rgba(221,164,72,.12), transparent 28rem),
+    var(--paper);
 }
 
 .hero {
-  min-height: 220px;
+  min-height: 190px;
   padding: 48px max(24px, calc((100% - 1100px) / 2));
   display: flex;
   align-items: center;
@@ -61,15 +63,16 @@ body {
   z-index: 10;
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   padding: 10px 20px;
+  box-shadow: 0 4px 18px rgba(23,50,77,.06);
   background: white;
   border-bottom: 1px solid var(--line);
 }
 .tab {
   border: 0;
   border-radius: 999px;
-  padding: 10px 18px;
+  padding: 10px 16px;
   color: var(--muted);
   background: transparent;
   font-weight: 700;
@@ -84,7 +87,7 @@ main { width: min(1100px, calc(100% - 32px)); margin: 36px auto 70px; }
 .section-heading h2 { margin: 0; font-family: Georgia, serif; font-size: 2rem; }
 
 .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
-.metric, .day-card, .subject-card, .practice-card {
+.metric, .day-card, .subject-card, .practice-card, .study-generator, .study-preview, .exam-calendar, .generator-card {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--white);
@@ -162,8 +165,10 @@ main { width: min(1100px, calc(100% - 32px)); margin: 36px auto 70px; }
   background: #edf4f6;
   color: #356679;
   font-size: .78rem;
-  font-weight: 700;
+  font-weight: 750;
+  transition: .18s ease;
 }
+.tab:hover { color: var(--ink); background: #edf4f6; }
 .priority { border-left: 4px solid var(--gold); }
 
 .practice-card { max-width: 760px; margin: 24px auto 0; padding: 24px; }
@@ -203,7 +208,31 @@ main { width: min(1100px, calc(100% - 32px)); margin: 36px auto 70px; }
 .saved-session label { display: flex; align-items: center; gap: 8px; }
 .saved-session.completed strong { color: var(--muted); text-decoration: line-through; }
 .saved-session p { color: var(--muted); }
-.generator-grid { display: grid; grid-template-columns: 1fr 180px; gap: 12px; }
+.generator-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 2fr) minmax(220px, 2fr) minmax(150px, 1fr);
+  gap: 12px;
+}
+.generator-grid select,
+.form-grid select,
+.exam-preview,
+select,
+input,
+textarea {
+  min-width: 0;
+}
+.generator-grid select:focus,
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus,
+.generator-grid input:focus,
+.evaluation input:focus,
+.evaluation textarea:focus {
+  outline: 3px solid rgba(40,125,161,.16);
+  border-color: var(--blue);
+}
+.button { transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(23,50,77,.12); }
 .generator-grid label { display: grid; gap: 7px; color: var(--muted); font-size: .85rem; font-weight: 700; }
 .generator-grid select, .generator-grid input {
   width: 100%;
@@ -311,6 +340,12 @@ main { width: min(1100px, calc(100% - 32px)); margin: 36px auto 70px; }
 .curriculum-details ul { margin: 8px 0 4px; padding-left: 20px; color: var(--muted); }
 
 footer { padding: 24px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .generator-grid { grid-template-columns: 1fr 1fr; }
+  .generator-grid label:last-child { grid-column: 1 / -1; }
+  .tabs { justify-content: flex-start; }
+}
 
 @media (max-width: 720px) {
   .hero { align-items: end; padding-top: 36px; }
