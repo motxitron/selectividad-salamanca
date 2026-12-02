@@ -253,6 +253,21 @@ textarea {
   background: #fafafa;
 }
 .exam-preview pre { white-space: pre-wrap; font-family: Georgia, serif; line-height: 1.45; }
+.solution-details {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #bcd2d9;
+  border-radius: 10px;
+  background: #f2f7f8;
+}
+.solution-details summary {
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+.solution-details p,
+.solution-details ol { line-height: 1.55; }
+.solutions-print { margin-top: 20mm; border-top: 1px solid #777; padding-top: 8mm; }
 .practice-meta { display: flex; justify-content: space-between; color: var(--muted); }
 #question-title { min-height: 56px; font-family: Georgia, serif; font-size: 1.35rem; }
 .answers { display: grid; gap: 8px; }

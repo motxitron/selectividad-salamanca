@@ -89,7 +89,8 @@ APARTADO 3: ELIGE UN PROBLEMA (2,5 puntos)
 APARTADO 4: ELIGE UN PROBLEMA (2,5 puntos)
 4A. En una distribución normal, calcula el número de estudiantes que supera una nota y la nota de corte.
 4B. Resuelve una situación de probabilidad condicionada mediante una tabla o diagrama de árbol.`,
-    solution: "Justifica los criterios utilizados, muestra operaciones no triviales y expresa correctamente las unidades y soluciones. Coherencia y cálculo se puntúan como indica la guía."
+    solution: "Justifica los criterios utilizados, muestra operaciones no triviales y expresa correctamente las unidades y soluciones. Coherencia y cálculo se puntúan como indica la guía.",
+    answerKey: "Álgebra: clasifica el sistema mediante el rango de matriz y coeficientes, luego sustituye a=1 y da la solución compatible. Funciones: deriva y representa extremos, asíntotas y área. Geometría: plantea posición relativa y ecuaciones paramétricas o generales. Probabilidad: utiliza tablas o árboles y comprueba que las probabilidades suman uno."
   },
   "Física": {
     duration: 90,
@@ -113,7 +114,8 @@ B. Traza e interpreta los rayos formados por una lente y determina el ángulo l�
 BLOQUE 4 - FÍSICA MODERNA
 A. Calcula la vida media y la antigüedad de una muestra mediante desintegración del carbono-14.
 B. Compara longitud de onda de de Broglie y calcula la longitud de onda o energía cinética en el efecto fotoeléctrico.`,
-    solution: "Desarrolla fórmulas, unidades, vectores y signos. Justifica el trabajo de campo y interpreta los resultados."
+    solution: "Desarrolla fórmulas, unidades, vectores y signos. Justifica el trabajo de campo y interpreta los resultados.",
+    answerKey: "Gravitación: aplica la ley de fuerza o conservación de energía y conserva las unidades SI. Electromagnetismo: usa superposición y regla de la mano derecha. Ondas: relaciona frecuencia, longitud y velocidad; óptica: aplica trazado de rayos. Física moderna: usa vida media y la constante de desintegración."
   },
   "Tecnología e Ingeniería II": {
     duration: 90,
@@ -131,7 +133,8 @@ B. Diseña un circuito combinacional mediante tabla de verdad y puerta lógica s
 
 SECCIÓN 4 - SISTEMAS AUTOMÁTICOS
 Interpreta un sistema neumático o hidráulico. Calcula la fuerza y el caudal, identifica componentes y representa el esquema de control.`,
-    solution: "Incluye datos, hipótesis, leyes aplicadas, cálculos, esquema y conclusión dimensionalmente consistente."
+    solution: "Incluye datos, hipótesis, leyes aplicadas, cálculos, esquema y conclusión dimensionalmente consistente.",
+    answerKey: "Materiales: interpreta la curva esfuerzo-deformación y el diagrama de fases. Mecánica: equilibra fuerzas y verifica tensiones. Máquinas térmicas: distingue rendimiento y COP. Electricidad: resuelve impedancias y potencias. Electrónica: obtiene expresiones simplificadas. Sistemas automáticos: identifica componentes y calcula caudal o fuerza."
   },
   "Historia de España": {
     duration: 90,
@@ -148,7 +151,8 @@ b) Explica las ideas principales y las consecuencias sociales o políticas.
 
 APARTADO C - TEMA LARGO (3 puntos)
 Elige: la construcción de la monarquía hispánica y los Reyes Católicos; o la Guerra Civil y la dictadura franquista.`,
-    solution: "Criterios: precisión cronológica y geográfica, análisis de causas y consecuencias, uso correcto de fuentes y claridad expositiva."
+    solution: "Criterios: precisión cronológica y geográfica, análisis de causas y consecuencias, uso correcto de fuentes y claridad expositiva.",
+    answerKey: "Cuestiones: define con precisión y ordena por fecha. Fuente: identifica naturaleza, autoría, contexto, ideas y consecuencias. Tema largo: inicia con contexto, desarrolla causas y hechos en orden cronológico, analiza consecuencias y concluye."
   },
   "Historia de la Filosofía": {
     duration: 90,
@@ -164,7 +168,8 @@ APARTADO B - PREGUNTAS (6 puntos)
 1. Explica la concepción dualista del ser humano en Platón.
 2. Compara la ética aristotélica con la de Platón.
 3. Relaciona fe y razón en Tomás de Aquino o en Guillermo de Ockham.`,
-    solution: "Demuestra comprensión del texto, rigor argumentativo, contexto histórico y comparación con la doctrina del autor."
+    solution: "Demuestra comprensión del texto, rigor argumentativo, contexto histórico y comparación con la doctrina del autor.",
+    answerKey: "Texto: distingue tesis, conclusión y estructura argumentativa. Platón: relaciona dualismo, conocimiento y política. Aristóteles: compara realidad, ética y finalidad con Platón. Medieval: explica fe y razón y sitúa las pruebas de Tomás o el nominalismo."
   },
   "Lengua Castellana y Literatura II": {
     duration: 90,
@@ -185,7 +190,8 @@ BLOQUE 3 - COMENTARIO LITERARIO (3 puntos)
 Comenta un fragmento de una obra recomendada:
 a) Señala argumento, tema y estructura.
 b) Relaciona características formales con el autor y el movimiento literario.`,
-    solution: "Se valoran comprensión, crítica argumentada, análisis gramatical, precisión léxica y conocimiento literario."
+    solution: "Se valoran comprensión, crítica argumentada, análisis gramatical, precisión léxica y conocimiento literario.",
+    answerKey: "Resumen: distingue tema de tesis y selecciona ideas principales. Argumentación: identifica premisas y función. Sintaxis y morfología: aplica categorías y funciones. Literatura: relaciona tema, argumento y rasgos formales con autor y movimiento."
   },
   "Inglés II": {
     duration: 90,
@@ -202,7 +208,8 @@ COMPOSITION - CHOOSE ONE (120-150 words, 3 points)
 A. What situations might cause anxiety dreams?
 B. Advantages and disadvantages of tourism in a big city.
 C. Describe one way in which a personal experience changed your opinion.`,
-    solution: "Use information without copying; 120-150 words; assess coherence, grammar, vocabulary and register."
+    solution: "Use information without copying; 120-150 words; assess coherence, grammar, vocabulary and register.",
+    answerKey: "Justify True/False with exact text evidence. Answer in your own words and use text vocabulary only as support. Vocabulary: distinguish shore/coast, says/states and preceding/before as appropriate. Composition: 120-150 words, clear thesis, reasons and conclusion."
   }
 };
 
@@ -320,6 +327,13 @@ function generateStudySession(subject, topic, duration) {
       `Ejercicio cronometrado: desarrolla una respuesta breve en ${Math.max(5, Math.floor(duration / 6))} minutos.`,
       `Ejercicio de examen: contesta una cuestión o problema siguiendo la estructura oficial.`,
       `Corrección: compara tu respuesta con la guía y anota dos mejoras concretas.`
+    ],
+    solutions: [
+      `Respuesta modelo: comienza con una definición precisa de ${topic}, después desarrolla los conceptos centrales en orden lógico y finaliza con su aplicación o consecuencia.`,
+      `Esquema esperado: introducción o definición; ideas principales; desarrollo y relaciones; ejemplo, dato o procedente; conclusión breve.`,
+      `Argumentación válida: identifica el contenido oficial, explica el procedimiento o causa, usa vocabulario específico y conecta el tema con al menos otro tema de la asignatura.`,
+      `Pautas de corrección: el resultado debe ser coherente, estar justificado y demostrar la comprensión de ${topic}; no basta con enumerar conceptos sin relacionarlos.`,
+      `Errores a evitar: confundir conceptos similares, omitir justificaciones, mezclar fechas o autores, olvidar unidades y no responder exactamente a la pregunta planteada.`
     ]
   };
 }
@@ -337,6 +351,10 @@ function previewStudySession(session) {
     <ol>${session.questions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
     <h4>Ejercicios</h4>
     <ul>${session.exercises.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <details class="solution-details">
+      <summary>Ver soluciones y pautas de corrección</summary>
+      <ol>${session.solutions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+    </details>
   `;
   document.getElementById("print-study").disabled = false;
   preview.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -363,6 +381,10 @@ document.getElementById("print-study").addEventListener("click", () => {
     <h3>Temario</h3><ul>${session.syllabus.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
     <h3>Preguntas</h3><ol>${session.questions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
     <h3>Ejercicios</h3><ul>${session.exercises.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <div class="solutions-print">
+      <h3>Soluciones y pautas de corrección</h3>
+      <ol>${session.solutions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+    </div>
   `;
   document.body.appendChild(printSheet);
   window.print();
@@ -509,8 +531,10 @@ function renderPartials() {
       </header>
       <p><strong>Duración:</strong> ${Number(exam.duration) || 90} minutos</p>
       <p><strong>Temario:</strong> ${escapeHtml(exam.topics) || "Por añadir"}</p>
+      ${exam.solution ? `<details class="solution-details"><summary>Ver soluciones y criterios</summary><p>${escapeHtml(exam.solution)}</p></details>` : ""}
       <div class="exam-actions">
         <button class="button print-exam" data-index="${index}">Imprimir examen</button>
+        ${exam.solution ? `<button class="button secondary print-solution" data-index="${index}">Imprimir soluciones</button>` : ""}
         <button class="button secondary delete-exam" data-index="${index}">Eliminar</button>
       </div>
       <div class="evaluation">
@@ -532,6 +556,9 @@ function renderPartials() {
 
   root.querySelectorAll(".print-exam").forEach(button => {
     button.addEventListener("click", () => printExam(Number(button.dataset.index)));
+  });
+  root.querySelectorAll(".print-solution").forEach(button => {
+    button.addEventListener("click", () => printExamSolution(Number(button.dataset.index)));
   });
   root.querySelectorAll(".delete-exam").forEach(button => {
     button.addEventListener("click", () => {
@@ -576,6 +603,24 @@ function printExam(index) {
   printSheet.remove();
 }
 
+function printExamSolution(index) {
+  const exam = partials[index];
+  if (!exam) return;
+  const printSheet = document.createElement("section");
+  printSheet.className = "print-sheet";
+  printSheet.innerHTML = `
+    <h1>Solución y criterios · ${escapeHtml(exam.subject)}</h1>
+    <h2>${escapeHtml(exam.title)}</h2>
+    <h3>Pautas de resolución</h3>
+    <p>${escapeHtml(exam.instructions)}</p>
+    <h3>Solución esperada</h3>
+    <pre>${escapeHtml(exam.solution) || "Solución por completar."}</pre>
+  `;
+  document.body.appendChild(printSheet);
+  window.print();
+  printSheet.remove();
+}
+
 let generatedExam = null;
 
 function getOfficialTemplate(subject) {
@@ -591,7 +636,8 @@ function generatePrintableExam(subject, duration) {
     duration: duration || template.duration,
     instructions: template.instructions,
     questions: template.questions,
-    solution: template.solution
+    solution: template.solution,
+    answerKey: template.answerKey
   };
 }
 
@@ -604,6 +650,11 @@ function previewGeneratedExam(exam) {
     <p><strong>Duración:</strong> ${exam.duration} minutos</p>
     <p>${escapeHtml(exam.instructions)}</p>
     <pre>${escapeHtml(exam.questions)}</pre>
+    <details class="solution-details">
+      <summary>Ver solución y criterios</summary>
+      <p>${escapeHtml(exam.answerKey)}</p>
+      <p><strong>Criterios:</strong> ${escapeHtml(exam.solution)}</p>
+    </details>
   `;
 }
 
@@ -623,6 +674,22 @@ function printSheetForExam(exam) {
   printSheet.remove();
 }
 
+function printSheetForExamSolution(exam) {
+  const printSheet = document.createElement("section");
+  printSheet.className = "print-sheet";
+  printSheet.innerHTML = `
+    <h1>Soluciones y criterios · ${escapeHtml(exam.subject)}</h1>
+    <h2>${escapeHtml(exam.title)}</h2>
+    <h3>Solución orientativa</h3>
+    <p>${escapeHtml(exam.answerKey || exam.solution)}</p>
+    <h3>Criterios de corrección</h3>
+    <p>${escapeHtml(exam.solution)}</p>
+  `;
+  document.body.appendChild(printSheet);
+  window.print();
+  printSheet.remove();
+}
+
 document.getElementById("generate-exam").addEventListener("click", () => {
   const subject = document.getElementById("exam-subject").value;
   const duration = Number(document.getElementById("exam-duration").value);
@@ -630,10 +697,15 @@ document.getElementById("generate-exam").addEventListener("click", () => {
   if (!generatedExam) return;
   previewGeneratedExam(generatedExam);
   document.getElementById("print-generated-exam").disabled = false;
+  document.getElementById("print-generated-solution").disabled = false;
 });
 
 document.getElementById("print-generated-exam").addEventListener("click", () => {
   if (generatedExam) printSheetForExam(generatedExam);
+});
+
+document.getElementById("print-generated-solution").addEventListener("click", () => {
+  if (generatedExam) printSheetForExamSolution(generatedExam);
 });
 
 document.getElementById("fill-official-template").addEventListener("click", () => {
@@ -653,7 +725,7 @@ document.getElementById("fill-official-template").addEventListener("click", () =
   form.elements.topics.value = subjects.find(item => item.name === subject)?.curriculum.join("; ") || "";
   form.elements.instructions.value = template.instructions;
   form.elements.questions.value = template.questions;
-  form.elements.solution.value = template.solution;
+  form.elements.solution.value = `${template.answerKey}\n\nCriterios: ${template.solution}`;
   form.scrollIntoView({ behavior: "smooth" });
 });
 
