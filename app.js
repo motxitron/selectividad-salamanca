@@ -213,13 +213,57 @@ C. Describe one way in which a personal experience changed your opinion.`,
   }
 };
 
-const questions = [
-  { title: "¿Qué género literario predomina en el teatro de Federico García Lorca?", answers: ["Lírico", "Narrativo", "Dramático", "Ensayístico"], correct: 2 },
-  { title: "En cinemática, ¿qué magnitud mide la variación de posición por unidad de tiempo?", answers: ["Aceleración", "Velocidad", "Fuerza", "Trabajo"], correct: 1 },
-  { title: "¿Qué corriente filosófica se asocia con el imperativo categórico de Kant?", answers: ["Empirismo", "Idealismo trascendental", "Estoicismo", "Positivismo"], correct: 1 },
-  { title: "¿Cuál fue una consecuencia importante de la Guerra Civil española?", answers: ["La Restauración", "El régimen franquista", "La primera república", "La Constitución de Cádiz"], correct: 1 },
-  { title: "What is the most suitable structure to introduce an opinion in an essay?", answers: ["In conclusion", "In my opinion", "Once upon a time", "For example"], correct: 1 }
-];
+const practiceQuestionBanks = {
+  "Lengua Castellana y Literatura II": [
+    ["¿Qué función del lenguaje predomina en un texto expositivo?", ["Informativa", "Apelativa", "Fática", "Metalingüística"], 0],
+    ["¿Qué recurso consiste en repetir una estructura sintáctica?", ["Metáfora", "Paralelismo", "Hipérbole", "Anáfora fonética"], 1],
+    ["¿Qué género literario desarrolla principalmente una tesis?", ["Ensayo", "Tragedia", "Épica", "Soneto"], 0],
+    ["¿Qué procedimiento aporta cohesión mediante sinónimos?", ["Sustitución léxica", "Elipsis gráfica", "Deixis espacial", "Rima"], 0],
+    ["¿Cómo se denomina la relación entre palabras de significado opuesto?", ["Antonimia", "Hiponimia", "Homonimia", "Paronimia"], 0]
+  ],
+  "Física": [
+    ["¿Qué magnitud mide la variación de posición por unidad de tiempo?", ["Aceleración", "Velocidad", "Fuerza", "Trabajo"], 1],
+    ["¿Qué relación describe el campo gravitatorio?", ["Ley de Coulomb", "Ley de Ohm", "Ley de gravitación universal", "Principio de Pascal"], 2],
+    ["¿Qué describe la longitud de onda?", ["Distancia entre máximos consecutivos", "Carga eléctrica", "Potencial eléctrico", "Amplitud térmica"], 0],
+    ["¿Qué unidad se usa para medir el potencial eléctrico?", ["Newton", "Voltio", "Tesla", "Weber"], 1],
+    ["¿Qué fenómeno explica el efecto fotoeléctrico?", ["Naturaleza ondulatoria exclusiva", "Cuantización de la energía", "Equilibrio térmico", "Refracción"], 1]
+  ],
+  "Historia de España": [
+    ["¿Qué documento fue aprobado en 1812?", ["Constitución de Cádiz", "Constitución de 1978", "Pactos de Moncloa", "Manifiesto de Sandhurst"], 0],
+    ["¿Qué hecho inició la Guerra Civil española?", ["Golpe de Estado de julio de 1936", "Desastre de Annual", "Revolución de 1868", "Batalla de Almansa"], 0],
+    ["¿Qué institución se creó con la restauración borbónica?", ["Dictadura de Primo de Rivera", "Comunidad de Estados", "Monarquía constitucional", "República federal"], 2],
+    ["¿Qué conflicto tuvo lugar en el reinado de Felipe II?", ["Guerra de Sucesión", "Armada Invencible", "Paz de Utrecht", "Guerra de Independencia"], 1],
+    ["¿Qué norma constituye el fundamento del sistema democrático actual?", ["Estatuto de Bayona", "Constitución de 1978", "Concordato de 1851", "Decreto de Nueva Planta"], 1]
+  ],
+  "Inglés II": [
+    ["Which connector introduces a contrast?", ["However", "Moreover", "Therefore", "For example"], 0],
+    ["Which expression gives a personal opinion?", ["In my opinion", "Once upon a time", "In the meantime", "As soon as"], 0],
+    ["Which word means the opposite of 'before'?", ["After", "Along", "Below", "Beside"], 0],
+    ["Which tense describes an action completed in the past?", ["Present perfect", "Future continuous", "Past perfect", "Present continuous"], 2],
+    ["Which type of text presents reasons for and against?", ["Narrative", "Argumentative", "Poetic", "Procedural"], 1]
+  ],
+  "Matemáticas II": [
+    ["¿Qué método estudia el rango de un sistema lineal?", ["Gauss", "Bisección", "Monte Carlo", "Euler"], 0],
+    ["¿Qué indica el signo positivo de la derivada?", ["Función creciente", "Función decreciente", "Asíntota vertical", "Probabilidad cero"], 0],
+    ["¿Qué representa una integral definida?", ["Un área con signo", "Una matriz inversa", "Una recta normal", "Una permutación"], 0],
+    ["¿Qué operación conserva el área del paralelogramo mediante un producto?", ["Producto vectorial", "Producto escalar", "División matricial", "Suma lineal"], 0],
+    ["¿Qué distribución describe variables continuas simétricas?", ["Normal", "Binomial", "Uniforme discreta", "Poisson"], 0]
+  ],
+  "Tecnología e Ingeniería II": [
+    ["¿Qué ensayo mide resistencia a tracción?", ["Ensayo de tracción", "Ensayo visual", "Termografía", "Muestreo acústico"], 0],
+    ["¿Qué componente controla presión y caudal neumático?", ["Válvula", "Diodo", "Resistor", "Alternador"], 0],
+    ["¿Qué magnitud representa la potencia reactiva?", ["Var", "Newton", "Lux", "Pascal"], 0],
+    ["¿Qué señal tiene dos estados discretos?", ["Digital", "Sinusoidal continua", "Aleatoria térmica", "Analógica"], 0],
+    ["¿Qué diagrama representa equilibrio de fases?", ["Diagrama de equilibrio", "Diagrama UML", "Carta de Gantt", "Mapa de Karnaugh"], 0]
+  ],
+  "Historia de la Filosofía": [
+    ["¿Qué autor formuló el imperativo categórico?", ["Kant", "Hume", "Descartes", "Aristóteles"], 0],
+    ["¿Qué concepto platónico explica las ideas universales?", ["Mundo inteligible", "Cogito", "Empirismo", "Voluntad de poder"], 0],
+    ["¿Qué autor defendió el método de duda metódica?", ["Descartes", "Sócrates", "Ockham", "Nietzsche"], 0],
+    ["¿Qué pretende demostrar Tomás de Aquino?", ["Las vías de Dios", "La nada absoluta", "El método dialéctico de Hegel", "La falacia naturalista"], 0],
+    ["¿Qué corriente relaciona conocimiento con experiencia sensible?", ["Empirismo", "Racionalismo", "Estoicismo", "Idealismo absoluto"], 0]
+  ]
+};
 
 const storageKey = "pau-salamanca-progress";
 let progress = JSON.parse(localStorage.getItem(storageKey) || "{}");
@@ -232,6 +276,8 @@ let questionIndex = 0;
 let practiceActive = false;
 let timerId = null;
 let secondsLeft = 600;
+let practiceQuestions = [];
+let practiceScore = 0;
 
 function saveProgress() {
   localStorage.setItem(storageKey, JSON.stringify(progress));
@@ -278,6 +324,41 @@ function renderSummary() {
   const completed = studySessions.filter(session => session.completed).length;
   document.getElementById("completed-count").textContent = completed;
   document.getElementById("saved-count").textContent = studySessions.length;
+}
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function generatePracticeQuestions(subject, count) {
+  const bank = practiceQuestionBanks[subject] || [];
+  if (!bank.length) return [];
+  const variants = [];
+  const repetitions = Math.ceil(count / bank.length);
+
+  for (let repetition = 0; repetition < repetitions; repetition++) {
+    shuffle(bank).forEach((item, index) => {
+      const title = repetition === 0
+        ? item[0]
+        : repetition === 1
+          ? `Aplicación: ${item[0]}`
+          : `Repaso final: ${item[0]}`;
+      const answerEntries = item[1].map((answer, answerIndex) => ({ answer, correct: answerIndex === item[2] }));
+      const shuffledAnswers = shuffle(answerEntries);
+      variants.push({
+        title,
+        answers: shuffledAnswers.map(entry => entry.answer),
+        correct: shuffledAnswers.findIndex(entry => entry.correct)
+      });
+    });
+  }
+
+  return shuffle(variants).slice(0, count);
 }
 
 function initializeStudyGenerator() {
@@ -428,8 +509,9 @@ document.getElementById("reset-plan").addEventListener("click", () => {
 });
 
 function renderQuestion() {
-  const question = questions[questionIndex];
-  document.getElementById("question-number").textContent = `Pregunta ${questionIndex + 1} de ${questions.length}`;
+  const question = practiceQuestions[questionIndex];
+  if (!question) return;
+  document.getElementById("question-number").textContent = `Pregunta ${questionIndex + 1} de ${practiceQuestions.length}`;
   document.getElementById("question-title").textContent = question.title;
   document.getElementById("answers").innerHTML = question.answers.map((answer, index) =>
     `<button class="answer" data-index="${index}">${answer}</button>`
@@ -446,7 +528,10 @@ function renderQuestion() {
       const correct = chosen === question.correct;
       answer.classList.add(correct ? "correct" : "incorrect");
       if (!correct) document.querySelectorAll(".answer")[question.correct].classList.add("correct");
-      document.getElementById("feedback").textContent = correct ? "Correcto." : "Revisa este concepto en el temario.";
+      if (correct) practiceScore++;
+      document.getElementById("feedback").textContent = correct
+        ? "Correcto."
+        : `Incorrecto. Respuesta correcta: ${question.answers[question.correct]}.`;
       document.getElementById("next-question").disabled = false;
       document.querySelectorAll(".answer").forEach(button => button.disabled = true);
     });
@@ -470,7 +555,12 @@ function startTimer() {
 }
 
 document.getElementById("start-practice").addEventListener("click", () => {
+  practiceQuestions = generatePracticeQuestions(
+    document.getElementById("practice-subject").value,
+    Number(document.getElementById("practice-count").value)
+  );
   questionIndex = 0;
+  practiceScore = 0;
   practiceActive = true;
   renderQuestion();
   startTimer();
@@ -478,13 +568,14 @@ document.getElementById("start-practice").addEventListener("click", () => {
 });
 
 document.getElementById("next-question").addEventListener("click", () => {
-  if (questionIndex < questions.length - 1) {
+  if (questionIndex < practiceQuestions.length - 1) {
     questionIndex++;
     renderQuestion();
   } else {
     practiceActive = false;
     clearInterval(timerId);
-    document.getElementById("feedback").textContent = "Simulacro completado.";
+    document.getElementById("feedback").textContent =
+      `Simulacro completado: ${practiceScore} respuestas correctas de ${practiceQuestions.length}.`;
     document.getElementById("next-question").disabled = true;
   }
 });
