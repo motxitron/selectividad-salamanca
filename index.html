@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <title>PAU Salamanca — Plan de estudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Castilla y León · Convocatoria de junio</p>
+      <h1>Plan de preparación PAU</h1>
+      <p id="countdown" class="countdown"></p>
+    </div>
+    <div class="goal-card">
+      <span>Objetivo</span>
+      <strong>7,0</strong>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button class="tab active" data-view="plan">Plan semanal</button>
+    <button class="tab" data-view="subjects">Asignaturas</button>
+    <button class="tab" data-view="practice">Práctica</button>
+  </nav>
+
+  <main>
+    <section id="plan" class="view active">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Rutina base</p>
+          <h2>16 horas por semana</h2>
+        </div>
+        <button id="reset-plan" class="button secondary">Restablecer progreso</button>
+      </div>
+
+      <div class="summary-grid">
+        <article class="metric"><span>Sesiones completadas</span><strong id="completed-count">0</strong></article>
+        <article class="metric"><span>Horas previstas</span><strong>16 h</strong></article>
+        <article class="metric"><span>Racha actual</span><strong id="streak">0 días</strong></article>
+      </div>
+
+      <div id="week-plan" class="week-grid"></div>
+    </section>
+
+    <section id="subjects" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catálogo inicial</p>
+          <h2>Las siete asignaturas</h2>
+        </div>
+      </div>
+      <div id="subject-grid" class="subject-grid"></div>
+    </section>
+
+    <section id="practice" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Preparación</p>
+          <h2>Práctica corta</h2>
+        </div>
+      </div>
+
+      <article class="practice-card">
+        <div class="practice-meta">
+          <span id="question-number">Pregunta 1 de 5</span>
+          <span id="timer">10:00</span>
+        </div>
+        <h3 id="question-title"></h3>
+        <div id="answers" class="answers"></div>
+        <div class="practice-actions">
+          <button id="start-practice" class="button">Iniciar simulacro</button>
+          <button id="next-question" class="button secondary" disabled>Siguiente</button>
+        </div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Herramienta de estudio independiente. Consulta el temario oficial y los criterios vigentes para el curso.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
