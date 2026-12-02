@@ -137,12 +137,18 @@
           </label>
           <label>Fecha<input name="date" type="date"></label>
           <label>Duración (minutos)<input name="duration" type="number" min="15" max="300" value="90"></label>
-          <label class="wide">Temario incluido<textarea name="topics" rows="3" placeholder="Temas, unidades o páginas que entran"></textarea></label>
+          <fieldset class="wide topic-selector">
+            <legend>Temario del parcial</legend>
+            <p>Selecciona uno o varios temas. El examen y las soluciones se generan automáticamente.</p>
+            <div id="partial-topic-options" class="topic-options"></div>
+          </fieldset>
+          <label class="wide">Temario seleccionado<textarea name="topics" rows="2" readonly></textarea></label>
           <label class="wide">Instrucciones<textarea name="instructions" rows="3" placeholder="Formato, número de ejercicios y normas de realización"></textarea></label>
           <label class="wide">Enunciado para imprimir<textarea name="questions" rows="8" placeholder="Escribe aquí las preguntas o pega el enunciado preparado"></textarea></label>
           <label class="wide">Criterios o solución esperada<textarea name="solution" rows="5" placeholder="Criterios de puntuación, respuestas modelo o soluciones"></textarea></label>
         </div>
         <div class="practice-actions">
+          <button id="generate-partial" type="button" class="button">Generar examen por temas</button>
           <button type="submit" class="button">Guardar examen</button>
           <button id="fill-official-template" type="button" class="button secondary">Cargar modelo oficial</button>
           <button id="cancel-partial" type="button" class="button secondary">Cancelar</button>

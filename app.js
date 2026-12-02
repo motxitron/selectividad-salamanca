@@ -820,15 +820,86 @@ document.getElementById("fill-official-template").addEventListener("click", () =
   form.scrollIntoView({ behavior: "smooth" });
 });
 
+function renderPartialTopics(subjectName) {
+  const root = document.getElementById("partial-topic-options");
+  if (!root) return;
+  const topics = studyTopics[subjectName] || [];
+  root.innerHTML = topics.length
+    ? topics.map((topic, index) => `
+        <label class="topic-option">
+          <input type="checkbox" name="partial-topic" value="${escapeHtml(topic)}" ${index < 2 ? "checked" : ""}>
+          <span>${escapeHtml(topic)}</span>
+        </label>
+      `).join("")
+    : '<p class="empty-topic">Selecciona una asignatura para mostrar sus temas.</p>';
+  updateSelectedPartialTopics();
+}
+
+function getSelectedPartialTopics() {
+  return [...document.querySelectorAll('#partial-topic-options input[name="partial-topic"]:checked')]
+    .map(input => input.value);
+}
+
+function updateSelectedPartialTopics() {
+  const form = document.getElementById("partial-form");
+  if (!form) return;
+  form.elements.topics.value = getSelectedPartialTopics().join("; ");
+}
+
+function generatePartialExam(subjectName, selectedTopics) {
+  const template = getOfficialTemplate(subjectName);
+  if (!template) return null;
+  const topicsText = selectedTopics.join(", ");
+  const questions = selectedTopics.map((topic, index) =>
+    `Pregunta ${index + 1}. Desarrolla ${topic} en relación con los contenidos exigidos. Incluye: a) conceptos fundamentales; b) procedimiento o argumentación necesaria; c) un ejemplo, fuente o aplicación. (${2 + (index % 2)} puntos)`
+  ).join("\n\n");
+
+  const solutions = selectedTopics.map((topic, index) =>
+    `${index + 1}. ${topic}: define con precisión los conceptos, desarrolla causas o procedimiento en orden lógico, relaciona el tema con la materia y finaliza con una conclusión o aplicación coherente.`
+  ).join("\n");
+
+  return {
+    title: `Parcial de ${selectedTopics.join(" · ")}`,
+    duration: template.duration,
+    instructions: `Responde a las preguntas de ${topicsText}. ${template.instructions}`,
+    questions,
+    solution: `${solutions}\n\nSolución de referencia: ${template.answerKey}\n\nCriterios: ${template.solution}`
+  };
+}
+
 const partialSubjectSelect = document.querySelector('#partial-form select[name="subject"]');
 if (partialSubjectSelect) {
   partialSubjectSelect.addEventListener("change", () => {
-    const subject = subjects.find(item => item.name === partialSubjectSelect.value);
-    if (subject) {
-      document.querySelector('#partial-form [name="topics"]').value = subject.curriculum.join("; ");
-    }
+    renderPartialTopics(partialSubjectSelect.value);
   });
 }
+
+document.getElementById("partial-topic-options").addEventListener("change", updateSelectedPartialTopics);
+
+document.getElementById("generate-partial").addEventListener("click", () => {
+  const form = document.getElementById("partial-form");
+  const subjectName = form.elements.subject.value;
+  const selectedTopics = getSelectedPartialTopics();
+  if (!subjectName) {
+    alert("Selecciona primero una asignatura.");
+    return;
+  }
+  if (!selectedTopics.length) {
+    alert("Selecciona al menos un tema.");
+    return;
+  }
+  const generated = generatePartialExam(subjectName, selectedTopics);
+  if (!generated) {
+    alert("No hay una plantilla disponible para esta asignatura.");
+    return;
+  }
+  form.elements.title.value = generated.title;
+  form.elements.duration.value = generated.duration;
+  form.elements.instructions.value = generated.instructions;
+  form.elements.questions.value = generated.questions;
+  form.elements.solution.value = generated.solution;
+  form.scrollIntoView({ behavior: "smooth" });
+});
 
 document.getElementById("new-partial").addEventListener("click", () => {
   document.getElementById("partial-form").hidden = false;
@@ -869,6 +940,7 @@ renderSubjects();
 renderQuestion();
 renderPartials();
 updateCountdown();
+renderPartialTopics("");
 
 const initialView = location.hash.replace("#", "");
 if (document.getElementById(initialView)) switchView(initialView);

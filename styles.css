@@ -356,6 +356,29 @@ textarea {
   font: inherit;
 }
 .evaluation .wide { grid-column: 1 / -1; }
+.topic-selector {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fafcfd;
+}
+.topic-selector legend { color: var(--ink); font-weight: 800; }
+.topic-selector p { margin: 0 0 10px; color: var(--muted); }
+.topic-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.topic-option {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink) !important;
+  background: white;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+.topic-option input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--blue); }
+.empty-topic { grid-column: 1 / -1; }
 .empty-state {
   margin-top: 24px;
   padding: 32px;
@@ -394,6 +417,7 @@ footer { padding: 24px; text-align: center; color: var(--muted); border-top: 1px
   .generator-grid { grid-template-columns: 1fr; }
   .guide-grid, .saved-sessions { grid-template-columns: 1fr; }
   .practice-settings { grid-template-columns: 1fr; }
+  .topic-options { grid-template-columns: 1fr; }
 }
 
 @media print {
