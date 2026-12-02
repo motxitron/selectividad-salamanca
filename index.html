@@ -23,6 +23,7 @@
   <nav class="tabs" aria-label="Secciones">
     <button class="tab active" data-view="plan">Plan semanal</button>
     <button class="tab" data-view="subjects">Asignaturas</button>
+    <button class="tab" data-view="partials">Exámenes parciales</button>
     <button class="tab" data-view="practice">Práctica</button>
   </nav>
 
@@ -53,6 +54,47 @@
         </div>
       </div>
       <div id="subject-grid" class="subject-grid"></div>
+    </section>
+
+    <section id="partials" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Durante el curso</p>
+          <h2>Exámenes parciales</h2>
+        </div>
+        <button id="new-partial" class="button">Nuevo examen</button>
+      </div>
+
+      <form id="partial-form" class="exam-form" hidden>
+        <h3>Datos del parcial</h3>
+        <div class="form-grid">
+          <label>Título<input name="title" required placeholder="Ej. Lengua: Sintaxis y literatura"></label>
+          <label>Asignatura
+            <select name="subject" required>
+              <option value="">Selecciona una asignatura</option>
+              <option>Lengua Castellana y Literatura II</option>
+              <option>Física</option>
+              <option>Historia de España</option>
+              <option>Inglés II</option>
+              <option>Matemáticas II</option>
+              <option>Tecnología Industrial II</option>
+              <option>Historia de la Filosofía</option>
+            </select>
+          </label>
+          <label>Fecha<input name="date" type="date"></label>
+          <label>Duración (minutos)<input name="duration" type="number" min="15" max="300" value="90"></label>
+          <label class="wide">Temario incluido<textarea name="topics" rows="3" placeholder="Temas, unidades o páginas que entran"></textarea></label>
+          <label class="wide">Instrucciones<textarea name="instructions" rows="3" placeholder="Formato, número de ejercicios y normas de realización"></textarea></label>
+          <label class="wide">Enunciado para imprimir<textarea name="questions" rows="8" placeholder="Escribe aquí las preguntas o pega el enunciado preparado"></textarea></label>
+          <label class="wide">Criterios o solución esperada<textarea name="solution" rows="5" placeholder="Criterios de puntuación, respuestas modelo o soluciones"></textarea></label>
+        </div>
+        <div class="practice-actions">
+          <button type="submit" class="button">Guardar examen</button>
+          <button id="cancel-partial" type="button" class="button secondary">Cancelar</button>
+        </div>
+      </form>
+
+      <div id="partial-list" class="exam-list"></div>
     </section>
 
     <section id="practice" class="view">

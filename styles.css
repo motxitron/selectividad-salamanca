@@ -155,6 +155,60 @@ main { width: min(1100px, calc(100% - 32px)); margin: 36px auto 70px; }
 .button:disabled { opacity: .45; cursor: default; }
 .feedback { min-height: 24px; font-weight: 700; }
 
+.exam-form, .exam-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(23,50,77,.05);
+}
+.exam-form { margin: 24px 0; padding: 24px; }
+.exam-form h3 { margin-top: 0; }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.form-grid label { display: grid; gap: 7px; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.form-grid .wide { grid-column: 1 / -1; }
+.form-grid input, .form-grid select, .form-grid textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+}
+.exam-list { display: grid; gap: 14px; margin-top: 24px; }
+.exam-card { padding: 20px; }
+.exam-card header { display: flex; justify-content: space-between; gap: 16px; }
+.exam-card h3 { margin: 0; }
+.exam-card p { color: var(--muted); }
+.exam-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.evaluation {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.evaluation label { display: grid; gap: 6px; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.evaluation input, .evaluation textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+}
+.evaluation .wide { grid-column: 1 / -1; }
+.empty-state {
+  margin-top: 24px;
+  padding: 32px;
+  border: 1px dashed #bdc8cf;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.print-sheet { display: none; }
+
 footer { padding: 24px; text-align: center; color: var(--muted); border-top: 1px solid var(--line); }
 
 @media (max-width: 720px) {
@@ -165,4 +219,22 @@ footer { padding: 24px; text-align: center; color: var(--muted); border-top: 1px
   .tabs { justify-content: flex-start; overflow-x: auto; }
   .tab { white-space: nowrap; }
   .section-heading { align-items: start; flex-direction: column; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .wide { grid-column: auto; }
+  .exam-card header { flex-direction: column; }
+  .evaluation { grid-template-columns: 1fr; }
+}
+
+@media print {
+  body { background: white; }
+  body > * { display: none !important; }
+  .print-sheet {
+    display: block !important;
+    color: black;
+    padding: 20mm;
+  }
+  .print-sheet h1 { font-size: 18pt; }
+  .print-sheet h2 { margin-bottom: 4mm; }
+  .print-sheet pre { white-space: pre-wrap; font-family: Georgia, serif; font-size: 11pt; }
+  .answer-lines { min-height: 110mm; border: 1px solid #777; }
 }

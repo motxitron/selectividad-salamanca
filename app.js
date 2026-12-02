@@ -49,6 +49,8 @@ const questions = [
 
 const storageKey = "pau-salamanca-progress";
 let progress = JSON.parse(localStorage.getItem(storageKey) || "{}");
+const partialsKey = "pau-salamanca-partials";
+let partials = JSON.parse(localStorage.getItem(partialsKey) || "[]");
 let questionIndex = 0;
 let practiceActive = false;
 let timerId = null;
@@ -189,7 +191,143 @@ function updateCountdown() {
   document.getElementById("countdown").textContent = `Inicio estimado de junio de ${examDate.getFullYear()} · ${days} días para preparar`;
 }
 
+function escapeHtml(value) {
+  return String(value || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function savePartials() {
+  localStorage.setItem(partialsKey, JSON.stringify(partials));
+}
+
+function formatExamDate(value) {
+  if (!value) return "Fecha por determinar";
+  return new Intl.DateTimeFormat("es-ES", { dateStyle: "long" }).format(new Date(`${value}T12:00:00`));
+}
+
+function renderPartials() {
+  const root = document.getElementById("partial-list");
+  if (!partials.length) {
+    root.innerHTML = '<p class="empty-state">Todavía no hay parciales. Crea uno cuando tengas la fecha y el temario.</p>';
+    return;
+  }
+
+  root.innerHTML = partials.map((exam, index) => `
+    <article class="exam-card">
+      <header>
+        <div>
+          <p class="eyebrow">${escapeHtml(exam.subject)}</p>
+          <h3>${escapeHtml(exam.title)}</h3>
+        </div>
+        <strong>${formatExamDate(exam.date)}</strong>
+      </header>
+      <p><strong>Duración:</strong> ${Number(exam.duration) || 90} minutos</p>
+      <p><strong>Temario:</strong> ${escapeHtml(exam.topics) || "Por añadir"}</p>
+      <div class="exam-actions">
+        <button class="button print-exam" data-index="${index}">Imprimir examen</button>
+        <button class="button secondary delete-exam" data-index="${index}">Eliminar</button>
+      </div>
+      <div class="evaluation">
+        <label>Puntuación
+          <input class="exam-score" data-index="${index}" type="number" min="0" max="10" step="0.1" value="${escapeHtml(exam.score)}" placeholder="0-10">
+        </label>
+        <label>Corrección
+          <textarea class="exam-correction" data-index="${index}" rows="3" placeholder="Anota aciertos y aspectos corregidos">${escapeHtml(exam.correction)}</textarea>
+        </label>
+        <label class="wide">Errores y siguiente mejora
+          <textarea class="exam-errors" data-index="${index}" rows="3" placeholder="Conceptos, procedimiento, tiempo, expresión o fallos detectados">${escapeHtml(exam.errors)}</textarea>
+        </label>
+        <label class="wide">Plan de mejora
+          <textarea class="exam-improvement" data-index="${index}" rows="3" placeholder="Acciones concretas para la próxima sesión">${escapeHtml(exam.improvement)}</textarea>
+        </label>
+      </div>
+    </article>
+  `).join("");
+
+  root.querySelectorAll(".print-exam").forEach(button => {
+    button.addEventListener("click", () => printExam(Number(button.dataset.index)));
+  });
+  root.querySelectorAll(".delete-exam").forEach(button => {
+    button.addEventListener("click", () => {
+      if (!confirm("¿Eliminar este examen y su corrección?")) return;
+      partials.splice(Number(button.dataset.index), 1);
+      savePartials();
+      renderPartials();
+    });
+  });
+
+  const evaluationFields = [
+    ["exam-score", "score"],
+    ["exam-correction", "correction"],
+    ["exam-errors", "errors"],
+    ["exam-improvement", "improvement"]
+  ];
+  evaluationFields.forEach(([className, property]) => {
+    root.querySelectorAll(`.${className}`).forEach(field => {
+      field.addEventListener("change", () => {
+        partials[Number(field.dataset.index)][property] = field.value;
+        savePartials();
+      });
+    });
+  });
+}
+
+function printExam(index) {
+  const exam = partials[index];
+  if (!exam) return;
+  const printSheet = document.createElement("section");
+  printSheet.className = "print-sheet";
+  printSheet.innerHTML = `
+    <h1>${escapeHtml(exam.subject)}</h1>
+    <h2>${escapeHtml(exam.title)}</h2>
+    <p><strong>Fecha:</strong> __________ &nbsp;&nbsp; <strong>Duración:</strong> ${Number(exam.duration) || 90} minutos</p>
+    <p><strong>Temario:</strong> ${escapeHtml(exam.topics) || "Por determinar"}</p>
+    <p>${escapeHtml(exam.instructions)}</p>
+    <pre>${escapeHtml(exam.questions) || "Enunciado por añadir."}</pre>
+  `;
+  document.body.appendChild(printSheet);
+  window.print();
+  printSheet.remove();
+}
+
+document.getElementById("new-partial").addEventListener("click", () => {
+  document.getElementById("partial-form").hidden = false;
+  document.getElementById("partial-form").scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("cancel-partial").addEventListener("click", () => {
+  document.getElementById("partial-form").reset();
+  document.getElementById("partial-form").hidden = true;
+});
+
+document.getElementById("partial-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const data = new FormData(event.currentTarget);
+  partials.push({
+    title: data.get("title"),
+    subject: data.get("subject"),
+    date: data.get("date"),
+    duration: data.get("duration"),
+    topics: data.get("topics"),
+    instructions: data.get("instructions"),
+    questions: data.get("questions"),
+    solution: data.get("solution"),
+    score: "",
+    correction: "",
+    errors: "",
+    improvement: ""
+  });
+  savePartials();
+  event.currentTarget.reset();
+  event.currentTarget.hidden = true;
+  renderPartials();
+});
+
 renderPlan();
 renderSubjects();
 renderQuestion();
+renderPartials();
 updateCountdown();

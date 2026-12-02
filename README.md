@@ -8,6 +8,7 @@ Sitio estático para organizar la preparación de la selectividad de Castilla y 
 - Catálogo de las siete asignaturas
 - Seguimiento local del progreso en el navegador
 - Práctica corta con temporizador
+- Exámenes parciales con fecha, temario, impresión y registro de corrección
 - Diseño adaptable a móvil y ordenador
 
 ## Desarrollo local
