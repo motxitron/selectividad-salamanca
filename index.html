@@ -21,29 +21,65 @@
   </header>
 
   <nav class="tabs" aria-label="Secciones">
-    <button class="tab active" data-view="plan">Plan semanal</button>
+    <button class="tab active" data-view="plan">Sesiones de estudio</button>
     <button class="tab" data-view="subjects">Asignaturas</button>
+    <button class="tab" data-view="guides">Guías oficiales</button>
     <button class="tab" data-view="partials">Exámenes parciales</button>
     <button class="tab" data-view="practice">Práctica</button>
   </nav>
 
   <main>
     <section id="plan" class="view active">
+      <article class="exam-calendar" aria-labelledby="exam-calendar-title">
+        <div>
+          <p class="eyebrow">Convocatoria 2026/2027</p>
+          <h2 id="exam-calendar-title">Fechas oficiales</h2>
+        </div>
+        <div class="call-dates">
+          <div><span>Convocatoria ordinaria</span><strong>1, 2 y 3 de junio de 2027</strong></div>
+          <div><span>Convocatoria extraordinaria</span><strong>30 de junio, 1 y 2 de julio de 2027</strong></div>
+        </div>
+      </article>
+
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Rutina base</p>
-          <h2>16 horas por semana</h2>
+          <p class="eyebrow">Preparación personalizada</p>
+          <h2>Generar una sesión de estudio</h2>
         </div>
-        <button id="reset-plan" class="button secondary">Restablecer progreso</button>
+        <button id="reset-plan" class="button secondary">Borrar sesiones</button>
       </div>
 
       <div class="summary-grid">
         <article class="metric"><span>Sesiones completadas</span><strong id="completed-count">0</strong></article>
-        <article class="metric"><span>Horas previstas</span><strong>16 h</strong></article>
-        <article class="metric"><span>Racha actual</span><strong id="streak">0 días</strong></article>
+        <article class="metric"><span>Sesiones guardadas</span><strong id="saved-count">0</strong></article>
+        <article class="metric"><span>Modo</span><strong>Temario + práctica</strong></article>
       </div>
 
-      <div id="week-plan" class="week-grid"></div>
+      <article class="study-generator">
+        <div class="generator-grid">
+          <label>Asignatura
+            <select id="study-subject"></select>
+          </label>
+          <label>Tema
+            <select id="study-topic"></select>
+          </label>
+          <label>Duración
+            <select id="study-duration">
+              <option value="30">30 minutos</option>
+              <option value="45" selected>45 minutos</option>
+              <option value="60">60 minutos</option>
+              <option value="90">90 minutos</option>
+            </select>
+          </label>
+        </div>
+        <div class="practice-actions">
+          <button id="generate-study" class="button">Generar temario y preguntas</button>
+          <button id="print-study" class="button secondary" disabled>Imprimir sesión</button>
+        </div>
+      </article>
+
+      <div id="study-preview" class="study-preview" hidden></div>
+      <div id="week-plan" class="saved-sessions"></div>
     </section>
 
     <section id="subjects" class="view">
@@ -54,6 +90,24 @@
         </div>
       </div>
       <div id="subject-grid" class="subject-grid"></div>
+    </section>
+
+    <section id="guides" class="view">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Material oficial 2026/2027</p>
+          <h2>Guías de calificación y acceso directo a los PDF</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="docs/guias-2026-2027/Física.pdf" target="_blank" rel="noopener"><strong>Física</strong><span>Abrir PDF</span></a>
+        <a class="guide-card" href="docs/guias-2026-2027/Historia de España.pdf" target="_blank" rel="noopener"><strong>Historia de España</strong><span>Abrir PDF</span></a>
+        <a class="guide-card" href="docs/guias-2026-2027/Historia de la Filosofía.pdf" target="_blank" rel="noopener"><strong>Historia de la Filosofía</strong><span>Abrir PDF</span></a>
+        <a class="guide-card" href="docs/guias-2026-2027/Inglés II.pdf" target="_blank" rel="noopener"><strong>Inglés II</strong><span>Abrir PDF</span></a>
+        <a class="guide-card" href="docs/guias-2026-2027/Lengua Castellana y Literatura II.pdf" target="_blank" rel="noopener"><strong>Lengua Castellana y Literatura II</strong><span>Abrir PDF</span></a>
+        <a class="guide-card" href="docs/guias-2026-2027/Matemáticas II.pdf" target="_blank" rel="noopener"><strong>Matemáticas II</strong><span>Abrir PDF</span></a>
+        <a class="guide-card" href="docs/guias-2026-2027/Tecnología e Ingeniería II.pdf" target="_blank" rel="noopener"><strong>Tecnología e Ingeniería II</strong><span>Abrir PDF</span></a>
+      </div>
     </section>
 
     <section id="partials" class="view">
@@ -77,7 +131,7 @@
               <option>Historia de España</option>
               <option>Inglés II</option>
               <option>Matemáticas II</option>
-              <option>Tecnología Industrial II</option>
+              <option>Tecnología e Ingeniería II</option>
               <option>Historia de la Filosofía</option>
             </select>
           </label>
@@ -90,6 +144,7 @@
         </div>
         <div class="practice-actions">
           <button type="submit" class="button">Guardar examen</button>
+          <button id="fill-official-template" type="button" class="button secondary">Cargar modelo oficial</button>
           <button id="cancel-partial" type="button" class="button secondary">Cancelar</button>
         </div>
       </form>
@@ -101,9 +156,32 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">Preparación</p>
-          <h2>Práctica corta</h2>
+          <h2>Práctica y simulacros</h2>
         </div>
       </div>
+
+      <article class="generator-card">
+        <h3>Generar examen imprimible</h3>
+        <div class="generator-grid">
+          <label>Asignatura
+            <select id="exam-subject">
+              <option value="Lengua Castellana y Literatura II">Lengua Castellana y Literatura II</option>
+              <option value="Física">Física</option>
+              <option value="Historia de España">Historia de España</option>
+              <option value="Inglés II">Inglés II</option>
+              <option value="Matemáticas II">Matemáticas II</option>
+              <option value="Tecnología e Ingeniería II">Tecnología e Ingeniería II</option>
+              <option value="Historia de la Filosofía">Historia de la Filosofía</option>
+            </select>
+          </label>
+          <label>Duración (minutos)<input id="exam-duration" type="number" min="30" max="180" value="90"></label>
+        </div>
+        <div class="practice-actions">
+          <button id="generate-exam" class="button">Generar y previsualizar</button>
+          <button id="print-generated-exam" class="button secondary" disabled>Imprimir examen</button>
+        </div>
+        <div id="exam-preview" class="exam-preview" hidden></div>
+      </article>
 
       <article class="practice-card">
         <div class="practice-meta">

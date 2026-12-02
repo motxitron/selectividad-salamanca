@@ -1,43 +1,210 @@
 const subjects = [
-  { name: "Lengua Castellana y Literatura II", short: "Lengua", isbn: "9780190545765", priority: true, tags: ["Comentario", "Sintaxis", "Literatura"] },
-  { name: "Física", short: "Física", isbn: "9788468026787", priority: true, tags: ["Problemas", "Experimentación", "Fórmulas"] },
-  { name: "Historia de España", short: "Historia", isbn: "9788468032245", tags: ["Cronología", "Fuentes", "Ejes temáticos"] },
-  { name: "Inglés II", short: "Inglés", isbn: "9789925361373", tags: ["Reading", "Writing", "Grammar"] },
-  { name: "Matemáticas II", short: "Matemáticas", isbn: "9788468295657", tags: ["Álgebra", "Análisis", "Geometría", "Probabilidad"] },
-  { name: "Tecnología Industrial II", short: "Tecnología", isbn: null, tags: ["Procesos", "Máquinas", "Electricidad"] },
-  { name: "Historia de la Filosofía", short: "Filosofía", isbn: null, tags: ["Autoras y autores", "Conceptos", "Comentario"] }
+  { name: "Lengua Castellana y Literatura II", short: "Lengua", isbn: "9780190545765", priority: true, guide: "Lengua Castellana y Literatura II.pdf", curriculum: ["Lengua y hablantes", "Comunicación", "Educación literaria"], tags: ["Comentario lingüístico", "Sintaxis", "Semántica", "Literatura"] },
+  { name: "Física", short: "Física", isbn: "9788468026787", priority: true, guide: "Física.pdf", curriculum: ["Campo gravitatorio", "Campo electromagnético", "Vibraciones y ondas", "Física moderna"], tags: ["Problemas", "Experimentación", "Fórmulas"] },
+  { name: "Historia de España", short: "Historia", isbn: "9788468032245", guide: "Historia de España.pdf", curriculum: ["Sociedades en el tiempo", "Retos del siglo XX", "La España actual"], tags: ["Cronología", "Fuentes", "Ejes temáticos"] },
+  { name: "Inglés II", short: "Inglés", isbn: "9789925361373", guide: "Inglés II.pdf", curriculum: ["Comunicación escrita", "Comprensión y producción", "Interculturalidad"], tags: ["Reading", "Writing", "Grammar", "Vocabulary"] },
+  { name: "Matemáticas II", short: "Matemáticas", isbn: "9788468295657", guide: "Matemáticas II.pdf", curriculum: ["Sentido numérico y álgebra", "Medida y geometría", "Análisis", "Estocástico"], tags: ["Álgebra", "Análisis", "Geometría", "Probabilidad"] },
+  { name: "Tecnología e Ingeniería II", short: "Tecnología", isbn: null, guide: "Tecnología e Ingeniería II.pdf", curriculum: ["Materiales y fabricación", "Sistemas mecánicos", "Sistemas eléctricos y electrónicos", "Sistemas automáticos"], tags: ["Procesos", "Máquinas", "Electricidad", "Control"] },
+  { name: "Historia de la Filosofía", short: "Filosofía", isbn: null, guide: "Historia de la Filosofía.pdf", curriculum: ["Antigüedad", "Edad Media y modernidad", "Siglo XIX", "Siglo XX"], tags: ["Autores", "Conceptos", "Comentario de texto", "Comparación"] }
 ];
 
-const weekPlan = [
-  { day: "Lunes", sessions: [
-    ["Lengua: repaso y comentario", 60, "Lengua"],
-    ["Física: problemas guiados", 60, "Física"]
-  ]},
-  { day: "Martes", sessions: [
-    ["Historia de España: esquema", 60, "Historia"],
-    ["Matemáticas: ejercicios", 60, "Matemáticas"]
-  ]},
-  { day: "Miércoles", sessions: [
-    ["Lengua: práctica escrita", 60, "Lengua"],
-    ["Filosofía: texto y conceptos", 60, "Filosofía"]
-  ]},
-  { day: "Jueves", sessions: [
-    ["Física: problemas de examen", 60, "Física"],
-    ["Inglés: reading y writing", 60, "Inglés"]
-  ]},
-  { day: "Viernes", sessions: [
-    ["Tecnología Industrial: teoría", 60, "Tecnología"],
-    ["Matemáticas: repaso activo", 60, "Matemáticas"]
-  ]},
-  { day: "Sábado", sessions: [
-    ["Simulacro combinado", 90, "Prueba"],
-    ["Corrección y errores", 90, "Corrección"]
-  ]},
-  { day: "Domingo", sessions: [
-    ["Repaso de errores", 90, "Repaso"],
-    ["Planificar la próxima semana", 90, "Plan"]
-  ]}
-];
+const studyTopics = {
+  "Lengua Castellana y Literatura II": [
+    "Comentario crítico y tesis del texto",
+    "Sintaxis y análisis de oraciones",
+    "Semántica y formación de palabras",
+    "Literatura del siglo XIX",
+    "Literatura del siglo XX"
+  ],
+  "Física": [
+    "Campo gravitatorio",
+    "Campo eléctrico",
+    "Campo magnético",
+    "Ondas y sonido",
+    "Óptica geométrica",
+    "Radiactividad y física moderna"
+  ],
+  "Historia de España": [
+    "Antiguo Régimen y Liberalismo",
+    "Construcción del Estado liberal",
+    "Restauración",
+    "Guerra Civil y franquismo",
+    "Transición y democracia"
+  ],
+  "Inglés II": [
+    "Comprensión lectora",
+    "Vocabulario y sinónimos",
+    "Gramática aplicada",
+    "Redacción argumentativa",
+    "Redacción de opinión"
+  ],
+  "Matemáticas II": [
+    "Álgebra y sistemas",
+    "Matrices y determinantes",
+    "Análisis y derivadas",
+    "Integrales y áreas",
+    "Geometría analítica",
+    "Probabilidad y distribución normal"
+  ],
+  "Tecnología e Ingeniería II": [
+    "Materiales y ensayos",
+    "Diagramas de fases",
+    "Estructuras",
+    "Máquinas térmicas",
+    "Neumática e hidráulica",
+    "Corriente alterna",
+    "Electrónica digital"
+  ],
+  "Historia de la Filosofía": [
+    "Presocráticos y sofistas",
+    "Platón",
+    "Aristóteles",
+    "Filosofía medieval",
+    "Descartes",
+    "Kant",
+    "Filosofía del siglo XX"
+  ]
+};
+
+const examTemplates = {
+  "Matemáticas II": {
+    duration: 90,
+    instructions: "Responde a un máximo de cuatro problemas: el problema obligatorio y uno de cada uno de los tres apartados restantes. Puedes usar calculadora científica no programable.",
+    questions: `APARTADO 1: ELIGE UN PROBLEMA (2,5 puntos)
+
+Problema 1A. Álgebra
+a) Discute el sistema x+y+z=0; 2ax+y=0; 2x+y+az=0 según los valores de a.
+b) Resuelve el sistema para a=1.
+
+Problema 1B. Matrices
+Dadas A, B, C y D, calcula X tal que AB+CX=D y determina los determinantes de 4M y (2M)^{-1} si |M|=-3.
+
+APARTADO 2: OBLIGATORIO (2,5 puntos)
+Sea f(x)=e^{-x}(x-1). Determina dominio, asíntotas, crecimiento, decrecimiento, extremos y esboza la gráfica. Calcula el área limitada por f y el eje X entre x=1 y x=3.
+
+APARTADO 3: ELIGE UN PROBLEMA (2,5 puntos)
+3A. Estudia la posición relativa de dos rectas, calcula el simétrico de un punto respecto de una recta y el plano que contiene a una recta y un punto.
+3B. En un paralelogramo, calcula el área, la ecuación general del plano y las coordenadas del vértice D.
+
+APARTADO 4: ELIGE UN PROBLEMA (2,5 puntos)
+4A. En una distribución normal, calcula el número de estudiantes que supera una nota y la nota de corte.
+4B. Resuelve una situación de probabilidad condicionada mediante una tabla o diagrama de árbol.`,
+    solution: "Justifica los criterios utilizados, muestra operaciones no triviales y expresa correctamente las unidades y soluciones. Coherencia y cálculo se puntúan como indica la guía."
+  },
+  "Física": {
+    duration: 90,
+    instructions: "Responde a dos cuestiones obligatorias y elige una opción en cada uno de los cuatro bloques. Si respondes a ambas opciones de un bloque, solo se corregirá la opción A.",
+    questions: `CUESTIONES OBLIGATORIAS
+1. Calcula las dimensiones de una magnitud derivada y representa gráficamente el comportamiento de dos variables físicas relacionadas.
+2. Explica un principio físico aplicándolo a un proceso real y realiza una interpretación dimensional.
+
+BLOQUE 1 - CAMPO GRAVITORIO
+A. El planeta K2-72 tiene 2,21 veces la masa y 1,29 veces el radio de la Tierra. Calcula el peso de una persona de 70 kg en su superficie y la altura a la que el campo vale 0,16 g.
+B. Un satélite de 1485 kg tiene una energía mecánica orbital de -4,28·10^10 J. Calcula sus energías cinética y potencial, su velocidad orbital y el radio.
+
+BLOQUE 2 - CAMPO ELECTROMAGNÉTICO
+A. Dos cargas de 5 nC están separadas 10 cm. Calcula el campo y el trabajo necesario para llevar otra carga desde el infinito hasta el punto medio.
+B. Dos cables paralelos llevan 10 A en el mismo sentido. Calcula el campo magnético a 2 cm del cable más próximo.
+
+BLOQUE 3 - ONDAS Y ÓPTICA
+A. Establece la ecuación de una onda a partir de frecuencia, amplitud y velocidad. Calcula el nivel sonoro tras una distancia determinada.
+B. Traza e interpreta los rayos formados por una lente y determina el ángulo límite para el paso de luz entre dos medios.
+
+BLOQUE 4 - FÍSICA MODERNA
+A. Calcula la vida media y la antigüedad de una muestra mediante desintegración del carbono-14.
+B. Compara longitud de onda de de Broglie y calcula la longitud de onda o energía cinética en el efecto fotoeléctrico.`,
+    solution: "Desarrolla fórmulas, unidades, vectores y signos. Justifica el trabajo de campo y interpreta los resultados."
+  },
+  "Tecnología e Ingeniería II": {
+    duration: 90,
+    instructions: "Responde según las cuatro secciones. Puedes elegir una opción en las secciones 2, 3 y 4. Presenta cálculos, esquemas y unidades.",
+    questions: `SECCIÓN 1 - MATERIALES Y FABRICACIÓN (OBLIGATORIA)
+Interpreta una curva esfuerzo-deformación, identifica zonas y calcula esfuerzo máximo. Explica estructura cristalina, ensayos y tratamientos superficiales.
+
+SECCIÓN 2 - SISTEMAS MECÁNICOS (ELIGE UNA OPCIÓN)
+A. Calcula reacciones y tensiones en una estructura formada por barras. Comprueba estabilidad y selecciona un perfil.
+B. Analiza una máquina térmica: rendimiento, COP o trabajo útil.
+
+SECCIÓN 3 - SISTEMAS ELÉCTRICOS Y ELECTRÓNICOS
+A. Resuelve un circuito de corriente alterna monofásico y calcula potencia activa, reactiva y aparente.
+B. Diseña un circuito combinacional mediante tabla de verdad y puerta lógica simplificada.
+
+SECCIÓN 4 - SISTEMAS AUTOMÁTICOS
+Interpreta un sistema neumático o hidráulico. Calcula la fuerza y el caudal, identifica componentes y representa el esquema de control.`,
+    solution: "Incluye datos, hipótesis, leyes aplicadas, cálculos, esquema y conclusión dimensionalmente consistente."
+  },
+  "Historia de España": {
+    duration: 90,
+    instructions: "Apartado A: respuestas breves. Apartado B: comenta una fuente. Apartado C: desarrolla una temática. Utiliza fechas, personajes y localización.",
+    questions: `APARTADO A - CUESTIONES BREVES (4 puntos)
+1. Define cuatro términos: Concilios de Toledo, Comunidades de Castilla, Desamortización, Clara Campoamor y Carrero Blanco.
+2. Ordena: Carlos María Isidro, Batalla de las Navas de Tolosa, Dolores Ibárruri y Paz de Westfalia.
+3. Desarrolla brevemente: la romanización en la configuración de España o la Ilustración y el Despotismo Ilustrado.
+
+APARTADO B - FUENTE HISTÓRICA (3 puntos)
+Comenta una fuente sobre la expansión medieval o la industrialización contemporánea:
+a) Identifica naturaleza, ámbito geográfico y cronología.
+b) Explica las ideas principales y las consecuencias sociales o políticas.
+
+APARTADO C - TEMA LARGO (3 puntos)
+Elige: la construcción de la monarquía hispánica y los Reyes Católicos; o la Guerra Civil y la dictadura franquista.`,
+    solution: "Criterios: precisión cronológica y geográfica, análisis de causas y consecuencias, uso correcto de fuentes y claridad expositiva."
+  },
+  "Historia de la Filosofía": {
+    duration: 90,
+    instructions: "Realiza el comentario de texto y responde tres preguntas. Identifica tesis, conceptos, estructura y relación con el autor.",
+    questions: `APARTADO A - COMENTARIO DE TEXTO (4 puntos)
+Lee un fragmento de Platón sobre el conocimiento y la realidad.
+a) Resume el sentido global y identifica las ideas principales.
+b) Analiza los conceptos centrales y su argumento.
+c) Relaciona el texto con la teoría filosófica del autor.
+d) Valora la vigencia del problema planteado.
+
+APARTADO B - PREGUNTAS (6 puntos)
+1. Explica la concepción dualista del ser humano en Platón.
+2. Compara la ética aristotélica con la de Platón.
+3. Relaciona fe y razón en Tomás de Aquino o en Guillermo de Ockham.`,
+    solution: "Demuestra comprensión del texto, rigor argumentativo, contexto histórico y comparación con la doctrina del autor."
+  },
+  "Lengua Castellana y Literatura II": {
+    duration: 90,
+    instructions: "Responde a los tres bloques. Justifica todas las respuestas con referencias al texto y emplea terminología gramatical adecuada.",
+    questions: `BLOQUE 1 - COMENTARIO LINGÜÍSTICO (4 puntos)
+Texto periodístico sobre consumo y redes sociales.
+1. Resume indicando tema, tesis e ideas principales.
+2. Realiza un comentario crítico y explica un argumento con su función.
+3. Identifica y analiza uno de estos recursos formales: paralelismo, metáfora, contraposición o hipérbole.
+
+BLOQUE 2 - CUESTIONES DE LENGUA (3 puntos)
+1. Analiza sintácticamente una oración compuesta.
+2. Elige una opción:
+   a) Explica significado, dos sinónimos y dos antónimos de dos palabras.
+   b) Analiza morfológicamente dos palabras.
+
+BLOQUE 3 - COMENTARIO LITERARIO (3 puntos)
+Comenta un fragmento de una obra recomendada:
+a) Señala argumento, tema y estructura.
+b) Relaciona características formales con el autor y el movimiento literario.`,
+    solution: "Se valoran comprensión, crítica argumentada, análisis gramatical, precisión léxica y conocimiento literario."
+  },
+  "Inglés II": {
+    duration: 90,
+    instructions: "Read the text carefully. Answer all comprehension activities and write a composition of 120-150 words.",
+    questions: `TEXT - ANXIETY DREAMS
+Read a text about the function of anxiety dreams and answer:
+
+1. TRUE/FALSE: Justify each answer with words or sentences from the text (2 points).
+2. ANSWER WITH OWN WORDS: main theme of Zadra's dream; aim of Arnulf's study (2 points).
+3. VOCABULARY: find one word for "examinees" and synonyms for "coast", "states" and "before" (1.5 points).
+4. MULTIPLE CHOICE: work place of Zadra, unusual dream object and theory supported by Arnulf (1.5 points).
+
+COMPOSITION - CHOOSE ONE (120-150 words, 3 points)
+A. What situations might cause anxiety dreams?
+B. Advantages and disadvantages of tourism in a big city.
+C. Describe one way in which a personal experience changed your opinion.`,
+    solution: "Use information without copying; 120-150 words; assess coherence, grammar, vocabulary and register."
+  }
+};
 
 const questions = [
   { title: "¿Qué género literario predomina en el teatro de Federico García Lorca?", answers: ["Lírico", "Narrativo", "Dramático", "Ensayístico"], correct: 2 },
@@ -51,6 +218,9 @@ const storageKey = "pau-salamanca-progress";
 let progress = JSON.parse(localStorage.getItem(storageKey) || "{}");
 const partialsKey = "pau-salamanca-partials";
 let partials = JSON.parse(localStorage.getItem(partialsKey) || "[]");
+const studySessionsKey = "pau-salamanca-study-sessions";
+let studySessions = JSON.parse(localStorage.getItem(studySessionsKey) || "[]");
+let generatedStudySession = null;
 let questionIndex = 0;
 let practiceActive = false;
 let timerId = null;
@@ -62,44 +232,150 @@ function saveProgress() {
 
 function renderPlan() {
   const root = document.getElementById("week-plan");
-  root.innerHTML = weekPlan.map((day, dayIndex) => `
-    <article class="day-card">
-      <h3>${day.day}</h3>
-      ${day.sessions.map((session, sessionIndex) => {
-        const id = `${dayIndex}-${sessionIndex}`;
-        const done = Boolean(progress[id]);
-        return `<label class="session-row ${done ? "completed" : ""}">
-          <input type="checkbox" data-session="${id}" ${done ? "checked" : ""}>
-          <span class="session-name">${session[0]}</span>
-          <span class="duration">${session[1]} min</span>
-        </label>`;
-      }).join("")}
-    </article>
-  `).join("");
-
-  root.querySelectorAll("input[type=checkbox]").forEach(input => {
-    input.addEventListener("change", () => {
-      progress[input.dataset.session] = input.checked;
-      saveProgress();
+  if (!studySessions.length) {
+    root.innerHTML = '<p class="empty-state">Todavía no hay sesiones guardadas. Elige una asignatura y un tema para comenzar.</p>';
+  } else {
+    root.innerHTML = studySessions.map((session, index) => `
+      <article class="saved-session ${session.completed ? "completed" : ""}">
+        <label>
+          <input type="checkbox" class="study-complete" data-index="${index}" ${session.completed ? "checked" : ""}>
+          <strong>${escapeHtml(session.subject)}</strong>
+        </label>
+        <p>${escapeHtml(session.topic)} · ${session.duration} minutos</p>
+        <button class="button secondary view-study" data-index="${index}">Ver sesión</button>
+        <button class="button secondary delete-study" data-index="${index}">Eliminar</button>
+      </article>
+    `).join("");
+  }
+  root.querySelectorAll(".study-complete").forEach(field => {
+    field.addEventListener("change", () => {
+      studySessions[Number(field.dataset.index)].completed = field.checked;
+      localStorage.setItem(studySessionsKey, JSON.stringify(studySessions));
       renderPlan();
-      renderSummary();
+    });
+  });
+  root.querySelectorAll(".view-study").forEach(button => {
+    button.addEventListener("click", () => previewStudySession(studySessions[Number(button.dataset.index)]));
+  });
+  root.querySelectorAll(".delete-study").forEach(button => {
+    button.addEventListener("click", () => {
+      studySessions.splice(Number(button.dataset.index), 1);
+      localStorage.setItem(studySessionsKey, JSON.stringify(studySessions));
+      renderPlan();
     });
   });
   renderSummary();
 }
 
 function renderSummary() {
-  const completed = Object.values(progress).filter(Boolean).length;
+  const completed = studySessions.filter(session => session.completed).length;
   document.getElementById("completed-count").textContent = completed;
-  document.getElementById("streak").textContent = `${completed ? "1" : "0"} día${completed === 1 ? "" : "s"}`;
+  document.getElementById("saved-count").textContent = studySessions.length;
 }
+
+function initializeStudyGenerator() {
+  const subjectSelect = document.getElementById("study-subject");
+  subjectSelect.innerHTML = subjects.map(subject =>
+    `<option value="${escapeHtml(subject.name)}">${escapeHtml(subject.name)}</option>`
+  ).join("");
+  updateStudyTopics();
+}
+
+function updateStudyTopics() {
+  const subject = document.getElementById("study-subject").value;
+  const topicSelect = document.getElementById("study-topic");
+  topicSelect.innerHTML = (studyTopics[subject] || subjects.find(item => item.name === subject)?.curriculum || [])
+    .map(topic => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}</option>`).join("");
+}
+
+function generateStudySession(subject, topic, duration) {
+  const subjectData = subjects.find(item => item.name === subject);
+  const officialTemplate = examTemplates[subject];
+  return {
+    subject,
+    topic,
+    duration,
+    completed: false,
+    syllabus: [
+      `Conceptos básicos y vocabulario específico de ${topic}.`,
+      `Relación de ${topic} con los contenidos oficiales: ${subjectData?.curriculum.join(", ") || "temario oficial"}.`,
+      "Causas, desarrollo, procedimientos o argumentos exigidos por la materia.",
+      "Errores frecuentes y conexiones con otros temas.",
+      officialTemplate ? `Estructura de examen: ${officialTemplate.instructions}` : "Criterios de corrección de la guía oficial."
+    ],
+    questions: [
+      `Explica con tus propias palabras los conceptos fundamentales de ${topic}.`,
+      `Desarrolla un esquema de ${topic} incluyendo una definición, ideas principales y ejemplos.`,
+      `¿Qué procedimiento, argumento o fuente sería necesario utilizar en un ejercicio oficial sobre ${topic}?`,
+      `Resuelve o comenta una pregunta breve de examen relacionada con ${topic}.`,
+      `Explica tres errores frecuentes al trabajar este tema y cómo evitarlos.`
+    ],
+    exercises: [
+      `Ejercicio guiado: realiza un esquema completo de ${topic}.`,
+      `Ejercicio cronometrado: desarrolla una respuesta breve en ${Math.max(5, Math.floor(duration / 6))} minutos.`,
+      `Ejercicio de examen: contesta una cuestión o problema siguiendo la estructura oficial.`,
+      `Corrección: compara tu respuesta con la guía y anota dos mejoras concretas.`
+    ]
+  };
+}
+
+function previewStudySession(session) {
+  generatedStudySession = session;
+  const preview = document.getElementById("study-preview");
+  preview.hidden = false;
+  preview.innerHTML = `
+    <p class="eyebrow">${escapeHtml(session.subject)} · ${session.duration} minutos</p>
+    <h3>${escapeHtml(session.topic)}</h3>
+    <h4>Temario</h4>
+    <ul>${session.syllabus.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <h4>Preguntas</h4>
+    <ol>${session.questions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+    <h4>Ejercicios</h4>
+    <ul>${session.exercises.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+  `;
+  document.getElementById("print-study").disabled = false;
+  preview.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("study-subject").addEventListener("change", updateStudyTopics);
+document.getElementById("generate-study").addEventListener("click", () => {
+  const subject = document.getElementById("study-subject").value;
+  const topic = document.getElementById("study-topic").value;
+  const duration = Number(document.getElementById("study-duration").value);
+  const session = generateStudySession(subject, topic, duration);
+  studySessions.unshift(session);
+  localStorage.setItem(studySessionsKey, JSON.stringify(studySessions));
+  previewStudySession(session);
+  renderPlan();
+});
+document.getElementById("print-study").addEventListener("click", () => {
+  if (!generatedStudySession) return;
+  const session = generatedStudySession;
+  const printSheet = document.createElement("section");
+  printSheet.className = "print-sheet";
+  printSheet.innerHTML = `
+    <h1>${escapeHtml(session.subject)}</h1>
+    <h2>${escapeHtml(session.topic)} · ${session.duration} minutos</h2>
+    <h3>Temario</h3><ul>${session.syllabus.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <h3>Preguntas</h3><ol>${session.questions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+    <h3>Ejercicios</h3><ul>${session.exercises.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+  `;
+  document.body.appendChild(printSheet);
+  window.print();
+  printSheet.remove();
+});
 
 function renderSubjects() {
   document.getElementById("subject-grid").innerHTML = subjects.map(subject => `
     <article class="subject-card ${subject.priority ? "priority" : ""}">
       <h3>${subject.name}</h3>
-      ${subject.isbn ? `<p><strong>ISBN:</strong> ${subject.isbn}</p>` : `<p><strong>Temario pendiente de añadir</strong></p>`}
+      ${subject.isbn ? `<p><strong>ISBN:</strong> ${subject.isbn}</p>` : `<p><strong>Temario basado en la guía oficial</strong></p>`}
+      <details class="curriculum-details">
+        <summary>Contenidos exigidos</summary>
+        <ul>${subject.curriculum.map(topic => `<li>${topic}</li>`).join("")}</ul>
+      </details>
       ${subject.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+      ${subject.guide ? `<p><a class="guide-link" href="docs/guias-2026-2027/${encodeURIComponent(subject.guide)}" target="_blank" rel="noopener">Abrir guía de calificación 2026/2027</a></p>` : ""}
     </article>
   `).join("");
 }
@@ -114,9 +390,12 @@ document.querySelectorAll(".tab").forEach(tab => {
 });
 
 document.getElementById("reset-plan").addEventListener("click", () => {
-  if (confirm("¿Restablecer todas las sesiones marcadas?")) {
-    progress = {};
-    saveProgress();
+  if (confirm("¿Eliminar todas las sesiones de estudio guardadas?")) {
+    studySessions = [];
+    localStorage.setItem(studySessionsKey, JSON.stringify(studySessions));
+    document.getElementById("study-preview").hidden = true;
+    document.getElementById("print-study").disabled = true;
+    generatedStudySession = null;
     renderPlan();
   }
 });
@@ -185,10 +464,9 @@ document.getElementById("next-question").addEventListener("click", () => {
 
 function updateCountdown() {
   const now = new Date();
-  const year = now.getMonth() > 5 ? now.getFullYear() + 1 : now.getFullYear();
-  const examDate = new Date(year, 5, 1);
+  const examDate = new Date(2027, 5, 1, 9, 0, 0);
   const days = Math.max(0, Math.ceil((examDate - now) / 86400000));
-  document.getElementById("countdown").textContent = `Inicio estimado de junio de ${examDate.getFullYear()} · ${days} días para preparar`;
+  document.getElementById("countdown").textContent = `Convocatoria ordinaria: 1 de junio de 2027 · ${days} días para preparar`;
 }
 
 function escapeHtml(value) {
@@ -293,6 +571,87 @@ function printExam(index) {
   printSheet.remove();
 }
 
+let generatedExam = null;
+
+function getOfficialTemplate(subject) {
+  return examTemplates[subject] || null;
+}
+
+function generatePrintableExam(subject, duration) {
+  const template = getOfficialTemplate(subject);
+  if (!template) return null;
+  return {
+    title: `Modelo oficial de práctica · ${subject}`,
+    subject,
+    duration: duration || template.duration,
+    instructions: template.instructions,
+    questions: template.questions,
+    solution: template.solution
+  };
+}
+
+function previewGeneratedExam(exam) {
+  const preview = document.getElementById("exam-preview");
+  preview.hidden = false;
+  preview.innerHTML = `
+    <p class="eyebrow">${escapeHtml(exam.subject)}</p>
+    <h3>${escapeHtml(exam.title)}</h3>
+    <p><strong>Duración:</strong> ${exam.duration} minutos</p>
+    <p>${escapeHtml(exam.instructions)}</p>
+    <pre>${escapeHtml(exam.questions)}</pre>
+  `;
+}
+
+function printSheetForExam(exam) {
+  const printSheet = document.createElement("section");
+  printSheet.className = "print-sheet";
+  printSheet.innerHTML = `
+    <h1>${escapeHtml(exam.subject)}</h1>
+    <h2>${escapeHtml(exam.title)}</h2>
+    <p><strong>Nombre:</strong> __________________________ &nbsp;&nbsp; <strong>Fecha:</strong> __________</p>
+    <p><strong>Duración:</strong> ${Number(exam.duration) || 90} minutos</p>
+    <p>${escapeHtml(exam.instructions)}</p>
+    <pre>${escapeHtml(exam.questions)}</pre>
+  `;
+  document.body.appendChild(printSheet);
+  window.print();
+  printSheet.remove();
+}
+
+document.getElementById("generate-exam").addEventListener("click", () => {
+  const subject = document.getElementById("exam-subject").value;
+  const duration = Number(document.getElementById("exam-duration").value);
+  generatedExam = generatePrintableExam(subject, duration);
+  if (!generatedExam) return;
+  previewGeneratedExam(generatedExam);
+  document.getElementById("print-generated-exam").disabled = false;
+});
+
+document.getElementById("print-generated-exam").addEventListener("click", () => {
+  if (generatedExam) printSheetForExam(generatedExam);
+});
+
+document.getElementById("fill-official-template").addEventListener("click", () => {
+  const form = document.getElementById("partial-form");
+  const subject = form.elements.subject.value;
+  if (!subject) {
+    alert("Selecciona primero una asignatura.");
+    return;
+  }
+  const template = getOfficialTemplate(subject);
+  if (!template) {
+    alert("No hay todavía un modelo cargado para esta asignatura.");
+    return;
+  }
+  form.elements.title.value = `Modelo oficial de práctica · ${subject}`;
+  form.elements.duration.value = template.duration;
+  form.elements.topics.value = subjects.find(item => item.name === subject)?.curriculum.join("; ") || "";
+  form.elements.instructions.value = template.instructions;
+  form.elements.questions.value = template.questions;
+  form.elements.solution.value = template.solution;
+  form.scrollIntoView({ behavior: "smooth" });
+});
+
 document.getElementById("new-partial").addEventListener("click", () => {
   document.getElementById("partial-form").hidden = false;
   document.getElementById("partial-form").scrollIntoView({ behavior: "smooth" });
@@ -327,6 +686,7 @@ document.getElementById("partial-form").addEventListener("submit", event => {
 });
 
 renderPlan();
+initializeStudyGenerator();
 renderSubjects();
 renderQuestion();
 renderPartials();
